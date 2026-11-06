@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Forward `positionInspection` from `TranscriptsTrack` to every transcript row's region-viewer `Track`, so expanded transcripts can show the synchronized cursor line.
+- Add `renderTranscriptReadout({ position, transcript })` for a per-row readout; it opts rows in without `positionInspection`. Rows are 10px tall, so keep it compact (8px text, `lineHeight: 1`).
+- Default `showPositionBadge` to `false` on transcript rows, since the badge is taller than a row. Set it in `positionInspection` to turn it back on.
 
 ## Version 2.0.1 - December 1, 2021
 

@@ -64,10 +64,25 @@ const exportTranscriptsPlot = (containerElement, filename) => {
   URL.revokeObjectURL(url)
 }
 
+const transcriptRowInspection = (positionInspection, renderTranscriptReadout, transcript) => {
+  if (!positionInspection && !renderTranscriptReadout) {
+    return undefined
+  }
+  return {
+    // The badge is taller than a default 10px row, so it would be cut off.
+    showPositionBadge: false,
+    ...positionInspection,
+    ...(renderTranscriptReadout && {
+      renderReadout: ({ position }) => renderTranscriptReadout({ position, transcript })
+    })
+  }
+}
+
 export const TranscriptsTrack = forwardRef(
   (
     {
       positionInspection,
+      renderTranscriptReadout,
       renderTranscriptLeftPanel,
       renderTranscriptRightPanel,
       transcripts,
@@ -91,7 +106,11 @@ export const TranscriptsTrack = forwardRef(
           transcript => (
             <TranscriptWrapper key={transcript.transcript_id}>
               <Track
-                positionInspection={positionInspection}
+                positionInspection={transcriptRowInspection(
+                  positionInspection,
+                  renderTranscriptReadout,
+                  transcript
+                )}
                 renderLeftPanel={
                   renderTranscriptLeftPanel
                     ? ({ width }) => renderTranscriptLeftPanel({ transcript, width })
@@ -125,8 +144,10 @@ export const TranscriptsTrack = forwardRef(
 )
 
 TranscriptsTrack.propTypes = {
-  // Passed unchanged to every row's region-viewer Track; see its TrackPositionInspection type.
+  // Passed to every row's region-viewer Track (see its TrackPositionInspection type), with showPositionBadge defaulting to false.
   positionInspection: PropTypes.object,
+  // Called per row with that row's transcript; opts rows in without positionInspection. Rows are 10px tall, so keep it compact (8px, lineHeight 1).
+  renderTranscriptReadout: PropTypes.func,
   renderTranscriptLeftPanel: PropTypes.func,
   renderTranscriptRightPanel: PropTypes.func,
   showNonCodingTranscripts: PropTypes.bool,
@@ -148,6 +169,7 @@ TranscriptsTrack.propTypes = {
 
 TranscriptsTrack.defaultProps = {
   positionInspection: undefined,
+  renderTranscriptReadout: undefined,
   /* eslint-disable react/prop-types */
   renderTranscriptLeftPanel: ({ transcript }) => (
     <TranscriptLabel>{transcript.transcript_id}</TranscriptLabel>
