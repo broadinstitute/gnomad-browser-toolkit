@@ -351,6 +351,9 @@ importers:
       '@types/react-test-renderer':
         specifier: ^18.0.0
         version: 18.3.1
+      cypress:
+        specifier: ^14.0.0
+        version: 14.3.2
       jest-environment-jsdom:
         specifier: ^29.0.0
         version: 29.7.0
@@ -361,7 +364,7 @@ importers:
   packages/track-genes:
     dependencies:
       '@gnomad/region-viewer':
-        specifier: 6.1.0
+        specifier: 7.0.0
         version: link:../region-viewer
       prop-types:
         specifier: ^15.7.2
@@ -386,7 +389,7 @@ importers:
   packages/track-regions:
     dependencies:
       '@gnomad/region-viewer':
-        specifier: 6.1.0
+        specifier: 7.0.0
         version: link:../region-viewer
       prop-types:
         specifier: ^15.7.2
@@ -408,10 +411,10 @@ importers:
   packages/track-transcripts:
     dependencies:
       '@gnomad/region-viewer':
-        specifier: 6.1.0
+        specifier: 7.0.0
         version: link:../region-viewer
       '@gnomad/track-regions':
-        specifier: 3.1.0
+        specifier: 4.0.0
         version: link:../track-regions
       prop-types:
         specifier: ^15.7.2
@@ -436,7 +439,7 @@ importers:
   packages/track-variants:
     dependencies:
       '@gnomad/region-viewer':
-        specifier: 6.1.0
+        specifier: 7.0.0
         version: link:../region-viewer
       d3-scale:
         specifier: ^2.2.2
